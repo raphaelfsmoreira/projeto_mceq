@@ -1,0 +1,6 @@
+dados/brutos/*
+!dados/brutos/.gitkeep
+dados/limpos/*
+!dados/limpos/.gitkeep
+__pycache__/
+_antigo_survey/

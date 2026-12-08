@@ -1,0 +1,65 @@
+========================================================================
+TESTE DE HIPOTESE (alfa = 0.05, fixado no protocolo)
+H0: mu0 = mu2 = mu4 = mu8 (media do log do tempo igual nos 4 niveis)
+H1: pelo menos uma media difere
+n = 22 participantes (blocos), k = 4 niveis, 88 observacoes
+
+--- Pressupostos (ANOVA em blocos sobre log_tempo) ---
+Shapiro-Wilk nos residuos: W = 0.978, p = 0.135
+Mauchly (esfericidade): W = 0.846, chi2(5) = 3.30, p = 0.653
+epsilon de Greenhouse-Geisser = 0.903
+
+--- ANOVA em blocos (teste principal) ---
+fonte                SQ   gl       QM       F       p
+indentacao       0.0984    3   0.0328   0.440   0.725
+participante    10.4026   21   0.4954
+residuo          4.6942   63   0.0745
+F(3, 63) = 0.440, p = 0.725; com correcao GG: p = 0.705
+eta2 parcial = 0.021; eta2 generalizado = 0.006
+
+Media geometrica do tempo (s) com IC 95% dentro de sujeitos (Cousineau-Morey):
+            media_geom_s  ic95_inf_s  ic95_sup_s
+indentacao                                      
+0                  91.75       81.02      103.92
+2                 100.17       90.22      111.22
+4                  98.53       86.64      112.06
+8                  95.52       84.31      108.22
+
+--- Friedman (alternativo nao parametrico, tempo) ---
+chi2(3) = 1.091, p = 0.779; W de Kendall = 0.017
+posto medio por nivel: 0 esp. = 2.32, 2 esp. = 2.68, 4 esp. = 2.59, 8 esp. = 2.41
+
+--- Comparacoes par a par (t pareado no log; exploratorio, Holm) ---
+razao_tempo = media geometrica do 1o nivel / do 2o (1,10 = 10% mais lento)
+   par  razao_tempo  ic95_inf  ic95_sup      t     p  dz_cohen  p_holm
+2 vs 0        1.092     0.921     1.294  1.076 0.294     0.229     1.0
+4 vs 0        1.074     0.909     1.269  0.888 0.385     0.189     1.0
+8 vs 0        1.041     0.866     1.251  0.455 0.654     0.097     1.0
+4 vs 2        0.984     0.831     1.164 -0.204 0.841    -0.043     1.0
+8 vs 2        0.954     0.829     1.097 -0.706 0.488    -0.150     1.0
+8 vs 4        0.969     0.799     1.176 -0.334 0.741    -0.071     1.0
+
+--- Sensibilidade 1: log_tempo ~ participante + indentacao + trecho + posicao (tipo II) ---
+                  sum_sq    df       F  PR(>F)
+C(participante)  10.4026  21.0  8.8219  0.0000
+C(indentacao)     0.0776   3.0  0.4608  0.7107
+C(trecho)         1.3586   3.0  8.0653  0.0001
+C(posicao)        0.2840   3.0  1.6858  0.1802
+Residual          3.2006  57.0     NaN     NaN
+
+--- Sensibilidade 2: so respostas corretas (60 obs., blocos incompletos) ---
+                 sum_sq    df       F  PR(>F)
+C(participante)  8.3520  20.0  7.4917   0.000
+C(indentacao)    0.2066   3.0  1.2357   0.311
+Residual         2.0067  36.0     NaN     NaN
+
+--- Sensibilidade 3: sem os 2 tempos atipicos ---
+F(3, 61) = 1.175, p = 0.327
+
+--- Acerto (VD secundaria): Q de Cochran ---
+acertos por nivel: 0 esp. = 16/22, 2 esp. = 15/22, 4 esp. = 17/22, 8 esp. = 12/22
+Q(3) = 3.231, p = 0.357
+
+--- Conclusao ---
+ANOVA em blocos: p = 0.725 >= 0.05: nao se rejeita H0.
+Friedman (alternativo): p = 0.779. Acerto (Cochran): p = 0.357.
